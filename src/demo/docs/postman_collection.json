@@ -1,10 +1,9 @@
 {
 	"info": {
-		"_postman_id": "684f2f7c-0681-4c28-a230-40df294a9761",
+		"_postman_id": "ee342b81-97f5-433d-8e55-46b5f89c6c87",
 		"name": "DeFindex API Public",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "46319029",
-		"_collection_link": "https://solar-zodiac-853470.postman.co/workspace/DeFindex-API~fb912f0b-2acf-4607-a902-1e0fd7af9a21/collection/46319029-684f2f7c-0681-4c28-a230-40df294a9761?action=share&source=collection_link&creator=46319029"
+		"_exporter_id": "46319029"
 	},
 	"item": [
 		{
@@ -528,7 +527,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/get/manager?network=testnet",
+									"raw": "{{host}}/vault/:vaultAddress/get/manager?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -541,13 +540,13 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "testnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CDIGHZMXAPBIMOAJNNH4Y7Z67DZMX4IRMHXFBFEJMXJTCMSKKYZGMEHL"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -667,7 +666,7 @@
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CDIGHZMXAPBIMOAJNNH4Y7Z67DZMX4IRMHXFBFEJMXJTCMSKKYZGMEHL"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -707,7 +706,7 @@
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CDIGHZMXAPBIMOAJNNH4Y7Z67DZMX4IRMHXFBFEJMXJTCMSKKYZGMEHL"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -787,7 +786,7 @@
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CDIGHZMXAPBIMOAJNNH4Y7Z67DZMX4IRMHXFBFEJMXJTCMSKKYZGMEHL"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -812,7 +811,7 @@
 									"raw": ""
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress?network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -823,13 +822,13 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "mainnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CCA2ZJP5BVRXYTQH4FAGHCAUMRYCXVC4CRYC2NXHWMR7TIVX36U7F5HR"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -849,7 +848,7 @@
 									"urlencoded": []
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/apy?network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress/apy?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -861,13 +860,13 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "mainnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CBNKCU3HGFKHFOF7JTGXQCNKE3G3DXS5RDBQUKQMIIECYKXPIOUGB2S3"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -887,7 +886,7 @@
 									"urlencoded": []
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/history?network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress/history?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -898,10 +897,6 @@
 									],
 									"query": [
 										{
-											"key": "network",
-											"value": "mainnet"
-										},
-										{
 											"key": "period",
 											"value": "30d",
 											"disabled": true
@@ -910,12 +905,16 @@
 											"key": "startDate",
 											"value": "2025-05-29",
 											"disabled": true
+										},
+										{
+											"key": "network",
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CBNKCU3HGFKHFOF7JTGXQCNKE3G3DXS5RDBQUKQMIIECYKXPIOUGB2S3"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -935,7 +934,7 @@
 									"urlencoded": []
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/balance?from=GAHF3QTOKBQ6HZ2J3XS4KMFV5E5IBDESG3A4JGCLBLOUKTEYGERIPPER&network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress/balance?from=GAHF3QTOKBQ6HZ2J3XS4KMFV5E5IBDESG3A4JGCLBLOUKTEYGERIPPER&network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -951,13 +950,13 @@
 										},
 										{
 											"key": "network",
-											"value": "mainnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CA2FIPJ7U6BG3N7EOZFI74XPJZOEOD4TYWXFVCIO5VDCHTVAGS6F4UKK"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -1010,7 +1009,7 @@
 									}
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/deposit?network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress/deposit?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -1022,7 +1021,7 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "mainnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
@@ -1062,14 +1061,14 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "mainnet",
+											"value": "{{default_network}}",
 											"disabled": true
 										}
 									],
 									"variable": [
 										{
 											"key": "vaultAddress",
-											"value": "CAIZ3NMNPEN5SQISJV7PD2YY6NI6DIPFA4PCRUBOGDE4I7A3DXDLK5OI"
+											"value": "{{vault_address}}"
 										}
 									]
 								}
@@ -1091,7 +1090,7 @@
 									}
 								},
 								"url": {
-									"raw": "{{host}}/vault/:vaultAddress/withdraw-shares?network=mainnet",
+									"raw": "{{host}}/vault/:vaultAddress/withdraw-shares?network={{default_network}}",
 									"host": [
 										"{{host}}"
 									],
@@ -1103,7 +1102,7 @@
 									"query": [
 										{
 											"key": "network",
-											"value": "mainnet"
+											"value": "{{default_network}}"
 										}
 									],
 									"variable": [
