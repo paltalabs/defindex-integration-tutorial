@@ -307,7 +307,7 @@ function App() {
   // Inputs de formularios
   const [depositAmount, setDepositAmount] = useState('');
   const [withdrawAmount, setWithdrawAmount] = useState('');
-  const [investOnDeposit, setInvestOnDeposit] = useState(false);
+  const investOnDeposit = true;
 
   // ─── Cargar información del vault ───
   const loadVaultInfo = useCallback(async () => {
@@ -593,16 +593,6 @@ function App() {
                   step="0.01"
                   disabled={loading}
                 />
-              </div>
-              <div className="form-group checkbox-group">
-                <input
-                  type="checkbox"
-                  id="investOnDeposit"
-                  checked={investOnDeposit}
-                  onChange={(e) => setInvestOnDeposit(e.target.checked)}
-                  disabled={loading}
-                />
-                <label htmlFor="investOnDeposit">Invertir automáticamente</label>
               </div>
               <button
                 onClick={handleDeposit}
