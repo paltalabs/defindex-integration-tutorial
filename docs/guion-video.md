@@ -27,7 +27,7 @@
 **[VISUAL: Animación de Vault con estrategias/robots]**
 
 > "Imagina una caja fuerte (vault) donde tus usuarios depositan sus tokens. Ahora imagina que dentro de esa caja hay múltiples robots que trabajan para generar yield (estrategias). DeFindex facilita todo esto, gestionando los depósitos, las estrategias y distribuyendo las ganancias y comisiones de manera rápida y segura."
-
+*Mencionar non custodial y seguridad. son contratos inteligentes y publicos*
 ---
 
 ## PARTE 2: CONFIGURACIÓN DEL VAULT
@@ -132,7 +132,7 @@ console.log('dfTokens:', balanceData.dfTokens);
 console.log('Balance subyacente:', balanceData.underlyingBalance[0]);
 ```
 
-> "Obtenemos dfTokens que son sus shares en el vault, y underlyingBalance que es el valor en tokens subyacentes. Nota: underlyingBalance es un array porque el vault puede contener varios tokens."
+> "Obtenemos dfTokens que son sus shares en el vault, y underlyingBalance que es el valor en tokens. Nota: underlyingBalance es un array porque el vault puede contener varios tokens."
 
 ---
 
