@@ -30,3 +30,17 @@ __pycache__/
 
 # Claude Code local settings
 .claude/
+
+# Generated files (QR codes)
+src/scripts/qr_codes_defindex/
+
+# Multimedia assets (large files)
+assets/vid/
+assets/aud/
+*.mov
+*.mp4
+*.mp3
+*.wav
+
+# Video editing project files
+*.wfp
