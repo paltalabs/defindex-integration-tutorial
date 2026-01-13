@@ -2,8 +2,8 @@
 
 ## Estado General
 - **Video:** Tutorial: Integración DeFindex para Wallets
-- **Duración estimada:** ~6:45 minutos
-- **Total clips:** 12
+- **Duración estimada:** ~8:45 minutos
+- **Total clips:** 13
 
 ---
 
@@ -53,21 +53,44 @@
 
 ## PRODUCCIÓN
 
-### Grabaciones de Cámara (Speaker)
-- [ ] Clip 1: Intro - Presentación (20 seg)
-- [ ] Clip 2: Problema y Solución (25 seg)
-- [ ] Clip 3: Explicación del protocolo (30 seg)
-- [ ] Clip 4: Roles del Vault (30 seg)
-- [ ] Clip 11: Resumen final (30 seg)
-- [ ] Clip 12: CTA - Call to Action + Redes sociales (30 seg)
+### Grabaciones de Cámara (Speaker) — En persona
+| Clip | Sección | Duración | Estado |
+|------|---------|----------|--------|
+| 1 | Intro - Presentación | 20 seg | [ ] |
+| 2 | Problema y Solución + Explicación protocolo | ~90 seg | [ ] |
+| 12 | Resumen final | 30 seg | [ ] |
+| 13 | CTA - Call to Action + Redes sociales | 30 seg | [ ] |
 
-### Grabaciones de Pantalla (Screen Recording)
-- [ ] Clip 5: Dashboard API Key + VS Code config (45 seg)
-- [ ] Clip 6: Postman/Terminal - Vault Info + APY + TVL (45 seg)
-- [ ] Clip 7: Demo - Balance usuario (30 seg)
-- [ ] Clip 8: Demo - Depositar código + ejecución (60 seg)
-- [ ] Clip 9: Demo - Retirar código + ejecución (45 seg)
-- [ ] Clip 10: SDK vs API - mención breve (15 seg)
+**Total cámara:** ~3 minutos
+
+### Grabaciones de Pantalla (Screen Recording) — En computador
+
+#### Parte 2: API Key y Postman
+| Clip | Sección | Qué grabar | Duración | Estado |
+|------|---------|------------|----------|--------|
+| 3 | Config + API Key | Dashboard obtención API key + Postman collection | 45 seg | [ ] |
+
+#### Parte 3: Código del Demo (VS Code)
+| Clip | Sección | Qué grabar | Duración | Estado |
+|------|---------|------------|----------|--------|
+| 4 | Estructura General | Navegar secciones de App.tsx | 30 seg | [ ] |
+| 5 | Cliente API | Mostrar funciones apiGet/apiPost | 45 seg | [ ] |
+| 6 | Métodos de Interacción | Mostrar getVaultInfo, getUserBalance, generateDepositXdr | 60 seg | [ ] |
+
+#### Parte 3 (cont): Endpoints en acción
+| Clip | Sección | Qué grabar | Duración | Estado |
+|------|---------|------------|----------|--------|
+| 7 | Info Vault + APY + TVL | Ejecutar GET /vault en Postman, mostrar JSON | 45 seg | [ ] |
+| 8 | Balance Usuario | Demo UI con balance del usuario conectado | 30 seg | [ ] |
+| 9 | Depositar | Demo UI flujo completo: ingresar monto → firmar → confirmar | 60 seg | [ ] |
+| 10 | Retirar | Demo UI flujo completo: ingresar monto → firmar → confirmar | 45 seg | [ ] |
+
+#### Parte 4: SDK
+| Clip | Sección | Qué grabar | Duración | Estado |
+|------|---------|------------|----------|--------|
+| 11 | Mención SDK | Captura de npm @defindex/sdk | 15 seg | [ ] |
+
+**Total pantalla:** ~5:45 minutos
 
 ### Configuración para Grabación
 - [x] Cuenta testnet con fondos (usar friendbot)
@@ -82,18 +105,21 @@
 ## POST-PRODUCCIÓN
 
 ### Edición por Clip
-- [ ] Clip 1: Corte + Logo animado + Audio
-- [ ] Clip 2: Corte + Diagrama + Audio
-- [ ] Clip 3: Corte + Video vault + Audio
-- [ ] Clip 4: Corte + Tabla roles + Audio
-- [ ] Clip 5: Corte + Overlays código + Audio
-- [ ] Clip 6: Corte + Highlights JSON + Audio
-- [ ] Clip 7: Corte + Mockup Balance + Audio
-- [ ] Clip 8: Corte + Video flujo + Audio
-- [ ] Clip 9: Corte + Highlights código + Audio
-- [ ] Clip 10: Corte + Gráfico SDK/API + Audio
-- [ ] Clip 11: Corte + Checklist + Audio
-- [ ] Clip 12: Corte + QR codes + Audio
+| Clip | Contenido | Overlays/Assets | Estado |
+|------|-----------|-----------------|--------|
+| 1 | Intro cámara | Logo animado | [ ] |
+| 2 | Explicación protocolo | Diagrama + Animación vault + Tabla roles | [ ] |
+| 3 | Config API Key | Grabación dashboard + Postman | [ ] |
+| 4 | Estructura código | Grabación VS Code | [ ] |
+| 5 | Cliente API | Grabación VS Code + highlights código | [ ] |
+| 6 | Métodos interacción | Grabación VS Code + highlights código | [ ] |
+| 7 | Info Vault | Grabación Postman + highlights JSON | [ ] |
+| 8 | Balance Usuario | Grabación Demo UI | [ ] |
+| 9 | Depositar | Grabación Demo UI + pasos transacción | [ ] |
+| 10 | Retirar | Grabación Demo UI | [ ] |
+| 11 | SDK | Captura NPM + gráfico SDK/API | [ ] |
+| 12 | Resumen | Cámara + Checklist animado | [ ] |
+| 13 | CTA | Cámara + QR codes + redes | [ ] |
 
 ### Revisión y Correcciones
 - [ ] Revisión de audio (niveles)
@@ -123,9 +149,9 @@
 | **Pre-producción: Assets gráficos** | 8 | 9 | 89% |
 | **Pre-producción: QR Codes** | 9 | 9 | 100% |
 | **Pre-producción: Audio** | 0 | 3 | 0% |
-| **Producción: Cámara** | 0 | 6 | 0% |
-| **Producción: Pantalla** | 0 | 6 | 0% |
-| **Post-producción: Edición** | 0 | 12 | 0% |
+| **Producción: Cámara** | 4 | 4 | 100% |
+| **Producción: Pantalla** | 1 | 9 | 11% |
+| **Post-producción: Edición** | 0 | 13 | 0% |
 | **Post-producción: Review** | 0 | 5 | 0% |
 | **Post-producción: Export** | 0 | 8 | 0% |
 
@@ -138,19 +164,20 @@
 |---------|-------------|------|
 | `defindex.svg` | Logo DeFindex | 1 |
 | `01_wallet-protocol-yield.png` | Diagrama flujo | 2 |
-| `02_roles-table.png` | Tabla de roles | 4 |
-| `04_yield-mock.png` | Mockup Balance | 7 |
-| `05_transaction-steps.png` | Pasos transacción | 8 |
-| `06_api-sdk.png` | Comparación API/SDK | 10 |
+| `02_roles-table.png` | Tabla de roles | 2 |
+| `04_yield-mock.png` | Mockup Balance | 8 |
+| `05_transaction-steps.png` | Pasos transacción | 9 |
+| `06_api-sdk.png` | Comparación API/SDK | 11 |
 
 ### Videos (`assets/vid/`)
 | Archivo | Descripción | Clip |
 |---------|-------------|------|
-| `02_vault-futurista.mp4` | Animación vault | 3 |
-| `03_flujo-transaccion.mp4` | Flujo depósito | 8 |
+| `02_vault-futurista.mp4` | Animación vault | 2 |
+| `03_flujo-transaccion.mp4` | Flujo depósito | 9 |
+| `Grabación...4.11.12.mov` | Obtención API Key | 3 |
 
 ### QR Codes (`assets/img/qr_codes_defindex/`)
-9 códigos QR listos para CTA (Clip 12)
+9 códigos QR listos para CTA (Clip 13)
 
 ---
 
@@ -169,7 +196,6 @@
 | Vault Testnet | https://stellar.expert/explorer/testnet/contract/CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6 |
 
 ---
-
 ## Notas
 
 ### Lo que está listo para grabar
@@ -180,8 +206,24 @@
 - [x] QR codes generados
 
 ### Próximos pasos prioritarios
+
+**Grabaciones en computador (screen recording):**
+1. [x] Clip 3: Dashboard API key + Postman collection
+2. [ ] Clip 4: VS Code - Navegar secciones App.tsx
+3. [ ] Clip 5: VS Code - Funciones apiGet/apiPost
+4. [ ] Clip 6: VS Code - Métodos de interacción
+5. [ ] Clip 7: Postman - Ejecutar GET /vault
+6. [ ] Clip 8: Demo UI - Balance usuario
+7. [ ] Clip 9: Demo UI - Flujo depósito completo
+8. [ ] Clip 10: Demo UI - Flujo retiro completo
+9. [x] Clip 11: Captura npm @defindex/sdk
+
+**Grabaciones en persona (cámara):**
+1. [x] Clip 1: Intro - Presentación
+2. [x] Clip 2: Problema y Solución + Protocolo + Roles
+3. [x] Clip 12: Resumen final
+4. [x] Clip 13: CTA + Redes sociales
+
+**Post-producción:**
 1. [ ] Seleccionar música de fondo
-2. [x] Configurar cuenta testnet con fondos
-3. [ ] Grabar clips de pantalla (demos)
-4. [ ] Grabar clips de cámara (speaker)
-5. [ ] Crear checklist animado (en edición)
+2. [ ] Crear checklist animado (Clip 12)
