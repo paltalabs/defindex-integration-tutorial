@@ -45,6 +45,10 @@ RECURSOS = {
         "url": "https://api.defindex.io",
         "nombre": "API Base URL"
     },
+    "api_register": {
+        "url": "https://api.defindex.io/register",
+        "nombre": "API Register URL"
+    },
     "discord": {
         "url": "https://discord.gg/8qHbAYmZ8g",
         "nombre": "Discord"
