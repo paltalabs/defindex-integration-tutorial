@@ -1,0 +1,1217 @@
+{
+	"info": {
+		"_postman_id": "ee342b81-97f5-433d-8e55-46b5f89c6c87",
+		"name": "DeFindex API Public",
+		"description": "**This is the DeFindex API Postman collection, here you can:**\n\n- **Check API health** – Verify the service is running correctly\n    \n- **Authenticate & manage access** – Register, login, refresh tokens, and generate/retrieve API keys for programmatic access\n    \n- **Interact with DeFindex Vaults** on Stellar/Soroban:  \n    \n    - **Public endpoints**: Get vault info, APY, historical data, user balances, and reports\n        \n    - **User operations**: Deposit, withdraw (by amounts or shares) with slippage protection\n        \n    - **Admin operations**: Manage strategies (pause/unpause/rescue), set roles (manager, fee receiver, emergency manager), rebalance portfolios with invest/swap instructions, manage fees (lock/release/distribute), and upgrade vault WASM\n        \n- **Submit transactions** – Send signed XDR transactions to the network\n    \n\n**Environment Variables Required:**\n\n- `host` – API base URL\n    \n- `default_network` – Target network (mainnet/testnet)\n    \n- `vault_address` – DeFindex vault contract address\n    \n- `admin_email` / `admin_password` – Admin credentials\n    \n- `jwt_token` / `refresh_token` – Auto-populated after login\n    \n- `api_key` – Auto-populated after generating API key\n    \n- `caller_address` – Stellar address for transaction signing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46319029"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/health",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "usertest",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "example@gmail.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{host}}/register",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the JSON response",
+									"const response = pm.response.json();",
+									"",
+									"// Check if the response contains an access_token",
+									"if (response && response.access_token) {",
+									"    // Set the jwt_token environment variable with the access_token value",
+									"    pm.environment.set(\"jwt_token\", response.access_token);",
+									"    ",
+									"    // Optional: Log success message to console",
+									"    console.log(\"JWT token successfully set in environment variables\");",
+									"    console.log(\"Token:\", response.access_token);",
+									"} else {",
+									"    // Log error if access_token is not found",
+									"    console.error(\"Access token not found in response\");",
+									"}",
+									"",
+									"// Optional: Also save the refresh_token if needed",
+									"if (response && response.refresh_token) {",
+									"    pm.environment.set(\"refresh_token\", response.refresh_token);",
+									"    console.log(\"Refresh token also saved\");",
+									"}",
+									"",
+									"// Optional: Add test to verify the response",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has access_token\", function () {",
+									"    pm.expect(response).to.have.property('access_token');",
+									"});",
+									"",
+									"pm.test(\"Response has refresh_token\", function () {",
+									"    pm.expect(response).to.have.property('refresh_token');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}\n"
+						},
+						"url": {
+							"raw": "{{host}}/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.expect(pm.response.code).to.equal(200);",
+									"});",
+									"",
+									"// Assuming the response contains tokens in a JSON object",
+									"const responseJson = pm.response.json();",
+									"",
+									"// Check if tokens exist in the response",
+									"pm.test(\"JWT token is present\", function () {",
+									"    pm.expect(responseJson.jwt).to.exist;",
+									"});",
+									"",
+									"pm.test(\"Refresh token is present\", function () {",
+									"    pm.expect(responseJson.refreshToken).to.exist;",
+									"});",
+									"",
+									"// Update environment variables with the extracted tokens",
+									"if (responseJson.jwt) {",
+									"    pm.environment.set(\"jwt_token\", responseJson.jwt);",
+									"}",
+									"",
+									"if (responseJson.refreshToken) {",
+									"    pm.environment.set(\"refresh_token\", responseJson.refreshToken);",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{refresh_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "access_token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2QHBhbHRhbGFicy5pbyIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc1MDI2OTE2NCwiZXhwIjoxNzUwMjcyNzY0fQ.QyPmLMWsEcJkLr86RdTFiNemuTmkpkQX3Uru7Vi4Nyg",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{host}}/refresh",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Api Key",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the JSON response",
+									"const response = pm.response.json();",
+									"",
+									"// Check if the response exists and has a key property",
+									"if (response && response.key) {",
+									"    // Set the api_key environment variable with the key value",
+									"    pm.environment.set(\"api_key\", response.key);",
+									"    ",
+									"    // Optional: Log success message to console",
+									"    console.log(\"API key successfully set in environment variables\");",
+									"    console.log(\"Key:\", response.key);",
+									"    console.log(\"ID:\", response.id);",
+									"} else if (response && Array.isArray(response) && response.length > 0) {",
+									"    // Fallback: Handle array response (your original logic)",
+									"    const firstItem = response[0];",
+									"    if (firstItem && firstItem.key) {",
+									"        pm.environment.set(\"api_key\", firstItem.key);",
+									"        console.log(\"API key successfully set from array response\");",
+									"        console.log(\"Key:\", firstItem.key);",
+									"    } else {",
+									"        console.error(\"Key not found in the first array element\");",
+									"    }",
+									"} else {",
+									"    // Log error if response doesn't have expected structure",
+									"    console.error(\"Response doesn't contain expected key property\");",
+									"    console.log(\"Response structure:\", response);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api-keys/generate",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api-keys",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Api Key",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.expect(pm.response.code).to.equal(201);",
+									"});",
+									"",
+									"// Extract the api_key from the response",
+									"const response = pm.response.json();",
+									"const newApiKey = response[0].key;",
+									"",
+									"// Update the environment variable with the new api_key",
+									"pm.environment.set(\"api_key\", newApiKey);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api-keys",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api-keys"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vault",
+			"item": [
+				{
+					"name": "Admin",
+					"item": [
+						{
+							"name": "Rescue",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"strategy_address\": \"CCSPRGGUP32M23CTU7RUAGXDNOHSA6O2BS2IK4NVUP5X2JQXKTSIQJKE\",\n    \"caller\": \"{{caller_address}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/rescue?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"rescue"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Pause Strategy",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"strategy_address\": \"CCSPRGGUP32M23CTU7RUAGXDNOHSA6O2BS2IK4NVUP5X2JQXKTSIQJKE\",\n    \"caller\": \"{{caller_address}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/pause-strategy?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"pause-strategy"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Unpause Strategy",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"strategy_address\": \"CCSPRGGUP32M23CTU7RUAGXDNOHSA6O2BS2IK4NVUP5X2JQXKTSIQJKE\",\n    \"caller\": \"{{caller_address}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/unpause-strategy?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"unpause-strategy"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Role",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"{{caller_address}}\",\n    \"new_address\": \"{{caller_address}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/set/fee-receiver?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"set",
+										"fee-receiver"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Role",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/get/manager?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"get",
+										"manager"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rebalance",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"{{caller_address}}\",\n    \"instructions\": [\n        {\n            \"type\": \"Invest\",\n            \"strategy_address\": \"CCSPRGGUP32M23CTU7RUAGXDNOHSA6O2BS2IK4NVUP5X2JQXKTSIQJKE\",\n            \"amount\": 10000000\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/rebalance?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"rebalance"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rebalance swap",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"{{caller_address}}\",\n    \"instructions\": [\n        {\n            \"type\": \"SwapExactIn\",\n            \"token_in\": \"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC\",\n            \"token_out\": \"CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU\",\n            \"amount\": 1000000,\n            \"slippageToleranceBps\": 10000\n        }\n    ]\n}\n\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/rebalance?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"rebalance"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Lock fees",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"GCH6YKNJ3KPESGSAIGBNHRNCIYXXXSRVU7OC552RDGQFHZ4SYRI26DQE\"//,\n    //\"new_fee_bps\": 100\n}   ",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/lock-fees?network=testnet",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"lock-fees"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "testnet"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Release fees",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 1000000,\n    \"caller\": \"GCH6YKNJ3KPESGSAIGBNHRNCIYXXXSRVU7OC552RDGQFHZ4SYRI26DQE\",\n    \"strategy_address\": \"CBX562AQZZRGIFBLVTQAGIHXOQX6L2MXJLJNL5O2GUZ7EZ6HSKB36BKY\"    \n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/release-fees?network=testnet",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"release-fees"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "testnet"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Distribute fees",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"{{caller_address}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/distribute-fees?network=testnet",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"distribute-fees"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "testnet"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "CDIGHZMXAPBIMOAJNNH4Y7Z67DZMX4IRMHXFBFEJMXJTCMSKKYZGMEHL"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upgrade WASM",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"GCH6YKNJ3KPESGSAIGBNHRNCIYXXXSRVU7OC552RDGQFHZ4SYRI26DQE\",\n    \"new_wasm_hash\": \"ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/upgrade?network=testnet",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"upgrade"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "testnet"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Public",
+					"item": [
+						{
+							"name": "Vault Info",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vault APY",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/apy?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"apy"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vault Historical Data",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/history?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"history"
+									],
+									"query": [
+										{
+											"key": "period",
+											"value": "30d",
+											"disabled": true
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-29",
+											"disabled": true
+										},
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User Balance",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": []
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/balance?from={{caller_address}}&network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"balance"
+									],
+									"query": [
+										{
+											"key": "from",
+											"value": "{{caller_address}}"
+										},
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Report",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/report?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"report"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deposit",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amounts\": [\n        1000000\n    ],\n    \"caller\": {{caller_address}},\n    \"invest\": false,\n    \"slippageBps\": 100\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/deposit?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"deposit"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Withdraw",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amounts\": [\n        49852148\n    ],\n    \"caller\": {{caller_address}},\n    \"slippageBps\": 100\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/withdraw",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"withdraw"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}",
+											"disabled": true
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "WithdrawShares",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"caller\": \"GB7NTQG4EXB7NZEA5GNFHIHEQVTGQTZ6OWKWUD535FBEHNSEVCKZULIY\",\n    \"shares\": 49610635,\n    \"slippageBps\": 100\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/vault/:vaultAddress/withdraw-shares?network={{default_network}}",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"vault",
+										":vaultAddress",
+										"withdraw-shares"
+									],
+									"query": [
+										{
+											"key": "network",
+											"value": "{{default_network}}"
+										}
+									],
+									"variable": [
+										{
+											"key": "vaultAddress",
+											"value": "{{vault_address}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Send",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"xdr\": \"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\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/send?network={{default_network}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"send"
+					],
+					"query": [
+						{
+							"key": "network",
+							"value": "mainnet",
+							"disabled": true
+						},
+						{
+							"key": "network",
+							"value": "{{default_network}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_key}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": ""
+		},
+		{
+			"key": "api_key",
+			"value": ""
+		},
+		{
+			"key": "default_network",
+			"value": ""
+		},
+		{
+			"key": "caller_address",
+			"value": ""
+		},
+		{
+			"key": "vault_address",
+			"value": ""
+		}
+	]
+}
