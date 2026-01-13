@@ -1,0 +1,296 @@
+1
+00:00:00,000 --> 00:00:00,040
+
+
+2
+00:00:00,040 --> 00:00:02,080
+Imagina un Vault como una caja fuerte
+
+3
+00:00:02,080 --> 00:00:04,800
+transparente, donde puedes depositar tus tokens
+
+4
+00:00:05,040 --> 00:00:07,480
+y dentro tienes muchos robots pequeños que
+
+5
+00:00:07,480 --> 00:00:09,360
+están haciendo distintas tareas para
+
+6
+00:00:09,360 --> 00:00:10,680
+generar ganancias.
+
+7
+00:00:10,720 --> 00:00:12,320
+A esto le llamamos estrategias.
+
+8
+00:00:12,480 --> 00:00:14,480
+Estas estrategias son las encargadas de
+
+9
+00:00:14,480 --> 00:00:16,240
+generar los rendimientos para los Bonts.
+
+10
+00:00:16,240 --> 00:00:18,480
+Defindex te ayuda a facilitar todo esto
+
+11
+00:00:18,480 --> 00:00:21,600
+gestionando los depósitos, los retiros, la
+
+12
+00:00:21,600 --> 00:00:24,000
+distribución de comisiones y de ganancias.
+
+13
+00:00:24,000 --> 00:00:26,280
+Cada Vault tiene cuatro roles, los cuales
+
+14
+00:00:26,280 --> 00:00:28,960
+son fundamentales para poder mantener la
+
+15
+00:00:28,960 --> 00:00:32,200
+seguridad y la Administración de nuestro bot.
+
+16
+00:00:32,560 --> 00:00:34,400
+No te preocupes por ellos, van a venir
+
+17
+00:00:34,400 --> 00:00:36,840
+configurados para cuando quieras usarlo.
+
+18
+00:00:36,960 --> 00:00:38,800
+Dentro de los roles tenemos el Manager
+
+19
+00:00:39,040 --> 00:00:40,960
+encargado de las operaciones generales de
+
+20
+00:00:40,960 --> 00:00:42,040
+administración del bot.
+
+21
+00:00:42,400 --> 00:00:44,560
+Tenemos el Rebalance Manager encargado de
+
+22
+00:00:44,560 --> 00:00:45,200
+gestionar
+
+23
+00:00:45,600 --> 00:00:47,280
+el balance de las estrategias,
+
+24
+00:00:47,680 --> 00:00:49,320
+el Emergency Receiver.
+
+25
+00:00:49,520 --> 00:00:51,680
+caso de que tengamos una emergencia y
+
+26
+00:00:51,680 --> 00:00:53,480
+queramos retirar los fondos de manera
+
+27
+00:00:53,480 --> 00:00:54,240
+rápida.
+
+28
+00:00:54,480 --> 00:00:56,600
+Y finalmente tenemos el Fee Resigner, que
+
+29
+00:00:56,600 --> 00:00:58,600
+va a ser el encargado de recibir las
+
+30
+00:00:58,600 --> 00:01:00,560
+ganancias de la administración del bot.
+
+31
+00:01:00,560 --> 00:01:02,720
+Puedes asignar la misma dirección a todos
+
+32
+00:01:02,720 --> 00:01:04,720
+los roles, pero no te lo recomiendo por
+
+33
+00:01:04,720 --> 00:01:05,680
+motivos de seguridad.
+
+34
+00:01:06,080 --> 00:01:07,080
+Todo esto suena genial,
+
+35
+00:01:07,440 --> 00:01:09,160
+pero la complejidad técnica de interactuar
+
+36
+00:01:09,160 --> 00:01:11,280
+con la blockchain muchas veces puede
+
+37
+00:01:11,280 --> 00:01:13,040
+representar un obstáculo para ofrecer
+
+38
+00:01:13,200 --> 00:01:14,920
+ganancias a nuestros usuarios.
+
+39
+00:01:15,120 --> 00:01:16,960
+Es aquí donde entra DefinDix,
+
+40
+00:01:17,200 --> 00:01:18,640
+facilitando la gestión para
+
+41
+00:01:19,040 --> 00:01:21,920
+los bots, estrategias y poder ofrecer el
+
+42
+00:01:21,920 --> 00:01:23,600
+rendimiento a tus usuarios.
+
+43
+00:01:23,760 --> 00:01:26,160
+Además, contamos con una API para facilitar
+
+44
+00:01:26,160 --> 00:01:27,520
+mucho más la integración.
+
+45
+00:01:27,680 --> 00:01:28,320
+Y también
+
+46
+00:01:28,560 --> 00:01:30,640
+puedes utilizar nuestro SDK de TypeScript
+
+47
+00:01:30,720 --> 00:01:32,320
+para abstraer la complejidad de las
+
+48
+00:01:32,320 --> 00:01:34,720
+transacciones XDR y poder enviar tus
+
+49
+00:01:34,720 --> 00:01:35,840
+transacciones firmadas.
+
+50
+00:01:35,840 --> 00:01:37,920
+Pero eso lo realizaremos más adelante.
+
+51
+00:01:38,160 --> 00:01:39,720
+Ahora que entendemos mejor lo que es
+
+52
+00:01:39,720 --> 00:01:41,280
+DeFinedex, antes de poder empezar a
+
+53
+00:01:41,280 --> 00:01:42,400
+interactuar con un bot,
+
+54
+00:01:42,720 --> 00:01:44,160
+vamos a necesitar definir
+
+55
+00:01:44,560 --> 00:01:46,040
+tres cosas importantes.
+
+56
+00:01:46,040 --> 00:01:46,560
+Primero,
+
+57
+00:01:47,080 --> 00:01:48,400
+la red en la que queremos operar
+
+58
+00:01:48,720 --> 00:01:49,280
+puede ser
+
+59
+00:01:49,520 --> 00:01:50,400
+testnet o main.
+
+60
+00:01:50,800 --> 00:01:51,360
+Segundo,
+
+61
+00:01:51,680 --> 00:01:52,840
+el address del vault en
+
+62
+00:01:53,120 --> 00:01:54,600
+el cual vamos a querer operar.
+
+63
+00:01:54,880 --> 00:01:55,600
+Y tercero,
+
+64
+00:01:55,920 --> 00:01:57,760
+una API key de defindex para poder
+
+65
+00:01:57,760 --> 00:01:58,320
+facilitar
+
+66
+00:01:58,560 --> 00:01:59,800
+todas nuestras operaciones.
+
+67
+00:02:00,000 --> 00:02:02,800
+Puedes generar esta API key accediendo a
+
+68
+00:02:03,200 --> 00:02:06,200
+api.defindex.io/register
+
+69
+00:02:06,680 --> 00:02:07,520
+te registras,
+
+70
+00:02:07,840 --> 00:02:08,720
+inicias sesión,
+
+71
+00:02:09,040 --> 00:02:10,000
+generas la API key,
+
+72
+00:02:10,360 --> 00:02:12,000
+la copias y la guardas.
+
+73
+00:02:12,160 --> 00:02:12,800
+Es importante
+
+74
+00:02:12,800 --> 00:02:12,840
+
+

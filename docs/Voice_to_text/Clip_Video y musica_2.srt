@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:00,240
+
+
+2
+00:00:00,240 --> 00:00:02,280
+Primero, vamos a entender los componentes de
+
+3
+00:00:02,280 --> 00:00:03,120
+la situación.
+
+4
+00:00:03,120 --> 00:00:05,440
+Define Dex es una serie de smart contracts
+
+5
+00:00:05,440 --> 00:00:06,000
+en Stella
+
+6
+00:00:06,400 --> 00:00:08,480
+que son programas de código abierto que se
+
+7
+00:00:08,480 --> 00:00:11,120
+encuentran disponibles para todo el mundo y
+
+8
+00:00:11,120 --> 00:00:12,840
+que se ejecutan bajo ciertas condiciones
+
+9
+00:00:12,840 --> 00:00:13,840
+específicas.
+
+10
+00:00:13,840 --> 00:00:14,480
+Además,
+
+11
+00:00:14,720 --> 00:00:17,040
+son soluciones descentralizadas, por lo que
+
+12
+00:00:17,040 --> 00:00:19,640
+nadie puede interferir directamente en los
+
+13
+00:00:19,640 --> 00:00:21,280
+resultados de estas operaciones.
+
+14
+00:00:21,360 --> 00:00:22,240
+Esto quiere decir,
+
+15
+00:00:22,240 --> 00:00:22,320
+
+

@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:00,240
+
+
+2
+00:00:00,240 --> 00:00:03,200
+En todo momento sabremos qué se hizo y cómo
+
+3
+00:00:03,200 --> 00:00:05,360
+se hizo, por lo que la transparencia y la
+
+4
+00:00:05,360 --> 00:00:07,920
+seguridad están garantizadas. Ahora,
+
+5
+00:00:08,320 --> 00:00:09,600
+¿cómo funciona Definedex?
+
+6
+00:00:09,600 --> 00:00:09,960
+
+

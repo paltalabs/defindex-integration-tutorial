@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:00,160
+
+
+2
+00:00:00,160 --> 00:00:02,400
+¿Te gustaría generar retornos automáticos
+
+3
+00:00:02,400 --> 00:00:03,880
+para los usuarios de tu wallet? Pues
+
+4
+00:00:03,880 --> 00:00:05,520
+quédate en este tutorial porque te voy a
+
+5
+00:00:05,520 --> 00:00:07,840
+enseñar cómo integrar de findex a través de
+
+6
+00:00:07,840 --> 00:00:08,640
+nuestra API.
+
+7
+00:00:08,640 --> 00:00:11,160
+Sencillo, rápido y sin complicaciones.
+
+8
+00:00:11,360 --> 00:00:12,080
+Vamos a ello.
+
+9
+00:00:12,080 --> 00:00:12,160
+
+
